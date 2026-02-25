@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>JobTrack Pro</title>
+    <script>
+      // GitHub Pages SPA redirect trick
+      // Stores the full path in sessionStorage then redirects to index.html
+      var path = window.location.pathname;
+      var base = '/jobtrack-pro';
+      var newPath = path.replace(base, '') || '/';
+      sessionStorage.setItem('redirect', newPath);
+      window.location.replace(base + '/');
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -85,5 +85,3 @@ npm run build
 - **Status badges** — Color-coded pills (Applied, Interviewing, Offer, Rejected)
 - **Dark mode** — Full dark theme toggled via `body.dark` class
 - **Hover animations** — Cards lift on hover with smooth transitions
-
----
