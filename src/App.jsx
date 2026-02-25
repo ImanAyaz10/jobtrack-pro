@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import AddJob from "./pages/AddJob";
@@ -22,7 +22,7 @@ function App() {
   }, [dark]);
 
   return (
-    <BrowserRouter>
+    <>
       <Navbar dark={dark} setDark={setDark} />
       <div className="container">
         <Routes>
@@ -32,7 +32,7 @@ function App() {
         </Routes>
       </div>
       <Footer />
-    </BrowserRouter>
+    </>
   );
 }
 

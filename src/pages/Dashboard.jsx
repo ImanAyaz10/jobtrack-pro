@@ -44,11 +44,11 @@ function Dashboard() {
 
       {/* 📊 Stats Section */}
       <div className="stats">
-        <div className="stat-card">Total: {total}</div>
-        <div className="stat-card">Applied: {applied}</div>
-        <div className="stat-card">Interview: {interview}</div>
-        <div className="stat-card">Offer: {offer}</div>
-        <div className="stat-card">Rejected: {rejected}</div>
+        <div className="stat-card"><strong>{total}</strong><span>Total</span></div>
+        <div className="stat-card"><strong>{applied}</strong><span>Applied</span></div>
+        <div className="stat-card"><strong>{interview}</strong><span>Interviewing</span></div>
+        <div className="stat-card"><strong>{offer}</strong><span>Offer</span></div>
+        <div className="stat-card"><strong>{rejected}</strong><span>Rejected</span></div>
       </div>
 
       {/* 🔍 Search + Filter */}
@@ -76,16 +76,18 @@ function Dashboard() {
       </div>
 
       {/* Jobs List */}
-      {filteredJobs.length === 0 && <p>No jobs found.</p>}
+      {filteredJobs.length === 0 && (
+        <div className="empty-state">
+          <p>No jobs found. Add your first application!</p>
+        </div>
+      )}
 
       {filteredJobs.map((job) => (
         <div className="card" key={job.id}>
-          <Link to={`/job/${job.id}`}>
+          <Link to={`/job/${job.id}`} style={{ flex: 1 }}>
             <h3>{job.company}</h3>
+            <p>{job.title}</p>
           </Link>
-
-          <p>{job.title}</p>
-
           <span className={`status ${job.status.toLowerCase()}`}>
             {job.status}
           </span>

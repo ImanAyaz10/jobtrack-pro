@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect, useContext } from "react";
 
 export const JobContext = createContext();
 
@@ -27,5 +27,7 @@ export const JobProvider = ({ children }) => {
     </JobContext.Provider>
   );
 };
+
+export const useJob = () => useContext(JobContext);
 
 export default JobProvider;
